@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>幕境 · Story Realm | AI 漫剧项目作品集</title>
+    <meta name="description" content="幕境是 AI 漫剧 Studio 的项目作品集。从选题、市场、故事、分镜、资产到费用，用一条可检查、可回退、可算账的生产线，展示一个 60 秒单集的 Demo。">
+    <meta name="color-scheme" content="light dark">
+    <meta name="author" content="lzh050328">
+    <meta property="og:title" content="幕境 · Story Realm | AI 漫剧项目作品集">
+    <meta property="og:description" content="从选题到 60 秒单集，每一步可检查、可回退、可算账。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://lzh050328.github.io/story-realm/">
+    <meta property="og:image" content="https://lzh050328.github.io/story-realm/assets/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="zh_CN">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#f4f4f1">
+    <link rel="canonical" href="https://lzh050328.github.io/story-realm/">
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+    <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        try {
+          const saved = localStorage.getItem("story-realm-theme");
+          if (saved === "light" || saved === "dark") root.dataset.theme = saved;
+        } catch (error) {}
+        root.classList.add("js");
+        window.setTimeout(() => {
+          if (!window.__storyRealmReady) root.classList.remove("js");
+        }, 2500);
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="site-header" id="top">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label="幕境 Story Realm，回到顶部">
+          <img class="brand-mark" src="assets/mark.png" width="32" height="32" alt="">
+          <span class="brand-copy">
+            <span class="brand-cn">幕境</span>
+            <span class="brand-en">Story Realm</span>
+          </span>
+        </a>
+        <nav class="main-nav" id="primary-nav" aria-label="主导航">
+          <a href="#stage">工作台</a>
+          <a href="#progress">进度</a>
+          <a href="#architecture">架构</a>
+          <a href="#system">设计系统</a>
+          <a href="#run">本地运行</a>
+        </nav>
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" id="theme-toggle" aria-label="切换为暗场外观">暗场</button>
+          <a class="github-link" href="https://github.com/lzh050328/story-realm" target="_blank" rel="noopener noreferrer" aria-label="本项目 GitHub 仓库，新窗口打开">GitHub <span aria-hidden="true">↗</span></a>
+          <button class="menu-toggle" type="button" id="menu-toggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="primary-nav">菜单</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">
+            <span class="hero-name">Story Realm</span>
+            <span class="hero-cn">幕境 · AI 漫剧项目作品集</span>
+          </h1>
+          <p class="hero-lead">从选题到成片，每一步可检查、可回退、可算账。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#stage">查看工作台</a>
+            <a class="btn btn-secondary" href="#architecture">看技术架构</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-art-glow" aria-hidden="true"></div>
+          <figure class="hero-shot hero-shot-back">
+            <img src="assets/screens/story.png" width="1440" height="900" alt="故事与剧本页面，包含人物小传和分集大纲">
+          </figure>
+          <figure class="hero-shot hero-shot-front">
+            <img src="assets/screens/cost.png" width="1440" height="900" alt="费用与运行时间线页面，展示 600 积分预算、样片和全量出片的对账" fetchpriority="high">
+          </figure>
+        </div>
+      </section>
+
+      <section class="section stage-section" id="stage" aria-labelledby="stage-heading">
+        <div class="wrap">
+          <div class="section-heading reveal">
+            <h2 id="stage-heading">六页工作台</h2>
+            <p>从一条选题到一集成片，流程被拆成六个可以逐步确认的界面。</p>
+          </div>
+
+          <div class="stage-card reveal">
+            <div class="stage-tabs" role="tablist" aria-label="工作台页面">
+              <button class="stage-tab" type="button" role="tab" id="stage-tab-projects" aria-controls="stage-panel" data-stage="projects" aria-selected="false" tabindex="-1">
+                <span class="stage-tab-title">项目</span>
+                <span class="stage-tab-sub">选题和预算</span>
+              </button>
+              <button class="stage-tab" type="button" role="tab" id="stage-tab-market" aria-controls="stage-panel" data-stage="market" aria-selected="false" tabindex="-1">
+                <span class="stage-tab-title">市场</span>
+                <span class="stage-tab-sub">热度和切入点</span>
+              </button>
+              <button class="stage-tab" type="button" role="tab" id="stage-tab-story" aria-controls="stage-panel" data-stage="story" aria-selected="false" tabindex="-1">
+                <span class="stage-tab-title">故事</span>
+                <span class="stage-tab-sub">人物和逐场</span>
+              </button>
+              <button class="stage-tab" type="button" role="tab" id="stage-tab-board" aria-controls="stage-panel" data-stage="board" aria-selected="true" tabindex="0">
+                <span class="stage-tab-title">分镜</span>
+                <span class="stage-tab-sub">12 镜和判据</span>
+              </button>
+              <button class="stage-tab" type="button" role="tab" id="stage-tab-assets" aria-controls="stage-panel" data-stage="assets" aria-selected="false" tabindex="-1">
+                <span class="stage-tab-title">资产</span>
+                <span class="stage-tab-sub">角色和场景</span>
+              </button>
+              <button class="stage-tab" type="button" role="tab" id="stage-tab-cost" aria-controls="stage-panel" data-stage="cost" aria-selected="false" tabindex="-1">
+                <span class="stage-tab-title">费用</span>
+                <span class="stage-tab-sub">预留和对账</span>
+              </button>
+            </div>
+
+            <div class="stage-panel" id="stage-panel" role="tabpanel" aria-labelledby="stage-tab-board" tabindex="0">
+              <button class="stage-image-button" type="button" id="stage-open" aria-label="放大查看分镜工作台截图">
+                <img id="stage-image" src="assets/screens/board.png" width="1440" height="900" alt="分镜工作台页面：12 个镜头、60 秒、38 项机判通过" decoding="async">
+              </button>
+              <div class="stage-caption">
+                <div class="stage-copy">
+                  <h3 id="stage-page-title">分镜工作台</h3>
+                  <p id="stage-page-desc">剧本被拆成 12 个镜头，38 项判据逐镜机判，全部通过后才能确认 G6。</p>
+                </div>
+                <div class="stage-meta">
+                  <ul class="stage-stats" id="stage-stats" aria-label="当前截图的工程数据">
+                    <li>12 镜</li>
+                    <li>60 秒</li>
+                    <li>38 / 38 判据</li>
+                  </ul>
+                  <button class="text-button" type="button" id="stage-zoom">放大查看</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="section-note reveal">截图来自本地运行的工作台，生成内容使用 Mock provider。</p>
+        </div>
+      </section>
+
+      <section class="section progress-section" id="progress" aria-labelledby="progress-heading">
+        <div class="wrap">
+          <div class="section-heading reveal">
+            <h2 id="progress-heading">目前的进度</h2>
+            <p>纵向切片已经能从选题走到 Mock 成片。边界条件和一致性仍在收口。</p>
+          </div>
+
+          <div class="progress-layout">
+            <div class="progress-stats reveal" role="group" aria-label="工程数据">
+              <div class="stat">
+                <span class="stat-value">7</span>
+                <span class="stat-name">个状态</span>
+                <span class="stat-note">状态机只在 Java 控制面推进。</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value">9</span>
+                <span class="stat-name">个人工门</span>
+                <span class="stat-note">G1 到 G9 串起一次单集制作。</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value">12</span>
+                <span class="stat-name">个镜头 / 60 秒</span>
+                <span class="stat-note">单集目标下，每镜 4 至 15 秒。</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value">19/19</span>
+                <span class="stat-name">Java 测试</span>
+                <span class="stat-note">控制面回归通过。</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value">23/23</span>
+                <span class="stat-name">Python 测试</span>
+                <span class="stat-note">内容运行时回归通过。</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value">510</span>
+                <span class="stat-name">已用积分 / 预算 600</span>
+                <span class="stat-note">样片 225 加全量 240，Mock 出片。</span>
+              </div>
+            </div>
+
+            <div class="progress-board reveal">
+              <p class="board-kicker">Demo 快照 / <time datetime="2026-12-19">2026-12-19</time></p>
+              <dl class="snapshot-list">
+                <div class="snapshot-row">
+                  <dt>已跑通</dt>
+                  <dd>选题、市场、故事、分镜、资产、费用与 Mock 出片，可以在一条路径上完成。</dd>
+                </div>
+                <div class="snapshot-row">
+                  <dt>已验收</dt>
+                  <dd>控制面、内容运行时、六页工作台与演示脚本。</dd>
+                </div>
+                <div class="snapshot-row">
+                  <dt>待收口</dt>
+                  <dd>重试预留、RETRYING 窗口、进程异常时的用量一致性。</dd>
+                </div>
+                <div class="snapshot-row">
+                  <dt>下一轮</dt>
+                  <dd>统一选题输入与生成数据、媒体镜数口径，并恢复重复派发结果。</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section architecture-section" id="architecture" aria-labelledby="architecture-heading">
+        <div class="wrap">
+          <div class="section-heading reveal">
+            <h2 id="architecture-heading">技术架构</h2>
+            <p>Java 管状态，Python 管内容，React 管视图，媒体先走 Mock。</p>
+          </div>
+
+          <div class="orbit-shell reveal">
+            <div class="orbit-top">
+              <p class="orbit-title">运行账本上的四个部件</p>
+              <span class="orbit-hint">拖动旋转</span>
+            </div>
+            <canvas id="orbit-canvas" class="orbit-canvas" width="1120" height="460" role="img" aria-label="控制面、内容运行时、工作台与媒体网关围绕运行账本组成的轨道">当前浏览器不支持 Canvas。</canvas>
+            <div class="orbit-bottom">
+              <p class="orbit-readout" id="orbit-readout" aria-live="polite">
+                <strong>控制面</strong>
+                <span>7 态状态机、幂等键、预算与事件回放，全部收在同一条账本里。</span>
+              </p>
+              <div class="orbit-buttons" role="group" aria-label="聚焦架构部件">
+                <button type="button" data-orbit="0" aria-pressed="true">控制面</button>
+                <button type="button" data-orbit="1" aria-pressed="false">内容运行时</button>
+                <button type="button" data-orbit="2" aria-pressed="false">工作台</button>
+                <button type="button" data-orbit="3" aria-pressed="false">媒体网关</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="modules reveal">
+            <article class="module-card module-card--tint" data-tilt>
+              <p class="module-meta">JAVA 24 / SPRING BOOT 3.5 / SQLITE</p>
+              <h3>控制面</h3>
+              <p class="module-lead">状态只在这里写。幂等键、预算和事件回放是硬约束。</p>
+              <ul class="module-list">
+                <li>7 态状态机与非法转移留痕</li>
+                <li>幂等键、预算预留与在途额度</li>
+                <li>事件回放、审计链与整数积分</li>
+              </ul>
+            </article>
+            <article class="module-card" data-tilt>
+              <p class="module-meta">PYTHON 3.14 / SUBPROCESS ENVELOPE</p>
+              <h3>内容运行时</h3>
+              <p class="module-lead">一个任务信封进，一个结果信封出。默认全 Mock，不联网。</p>
+              <ul class="module-list">
+                <li>市场、故事、分镜、媒体四阶段</li>
+                <li>任务信封与结果信封的单行协议</li>
+                <li>12 镜 / 60 秒与 38 项机判</li>
+              </ul>
+            </article>
+            <article class="module-card" data-tilt>
+              <p class="module-meta">REACT 19 / VITE / TYPESCRIPT</p>
+              <h3>工作台</h3>
+              <p class="module-lead">把流程拆成六个可以逐步确认的页面。</p>
+              <ul class="module-list">
+                <li>G1 到 G9 的解锁与拦截</li>
+                <li>结果按运行缓存，刷新后可继续</li>
+                <li>空态、错误态和预算刹车</li>
+              </ul>
+            </article>
+            <article class="module-card" data-tilt>
+              <p class="module-meta">FASTAPI / MOCK PROVIDER</p>
+              <h3>媒体网关</h3>
+              <p class="module-lead">先把媒体替换点收在一个稳定接口后面。</p>
+              <ul class="module-list">
+                <li>FastAPI 与确定性 MockImageProvider</li>
+                <li>保留真实媒体 provider 的替换边界</li>
+                <li>当前为本地演示骨架</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section system-section" id="system" aria-labelledby="system-heading">
+        <div class="wrap">
+          <div class="section-heading reveal">
+            <h2 id="system-heading">设计系统</h2>
+            <p>两套外观，一个强调色。亮场和暗场使用同一套版式、间距与圆角规则。</p>
+          </div>
+
+          <div class="system-grid reveal">
+            <div class="token-stack">
+              <article class="token-row">
+                <p class="token-label">字体</p>
+                <div class="token-copy">
+                  <h3>Sora 加系统黑体</h3>
+                  <p>英文标题与数字使用 Sora；中文回落到系统黑体，等宽字符只负责账本数据。</p>
+                  <div class="type-specimen">
+                    <span class="specimen-en">Aa</span>
+                    <span class="specimen-cn">幕境</span>
+                    <span class="specimen-num">12 / 60</span>
+                  </div>
+                </div>
+              </article>
+              <article class="token-row">
+                <p class="token-label">色彩</p>
+                <div class="token-copy">
+                  <h3>纸、墨、余烬红</h3>
+                  <p>一个强调色贯穿全页，亮暗只切换明度，不改变色相。</p>
+                </div>
+              </article>
+              <article class="token-row">
+                <p class="token-label">形状</p>
+                <div class="token-copy">
+                  <h3>圆角卡片与胶囊按钮</h3>
+                  <p>卡片 22px，内嵌面板 14px，按钮和标签全圆角；阴影只表达层级。</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="theme-lab">
+              <div class="lab-head">
+                <h3>实时外观</h3>
+                <div class="lab-switch" role="group" aria-label="切换网站外观">
+                  <button type="button" data-set-theme="light" aria-pressed="true">亮场</button>
+                  <button type="button" data-set-theme="dark" aria-pressed="false">暗场</button>
+                </div>
+              </div>
+              <div class="lab-preview">
+                <p class="lab-kicker">演示运行 / 费用与时间线</p>
+                <p class="lab-number"><strong>510</strong><span>/ 600</span></p>
+                <p class="lab-copy">一次 60 秒单集的 Mock 样片与全量出片，预算余额 90。</p>
+                <div class="lab-tags">
+                  <span>G9 已确认</span>
+                  <span>已对账</span>
+                </div>
+              </div>
+              <div class="swatch-list" role="group" aria-label="当前主题颜色变量">
+                <div class="swatch-item"><span class="swatch swatch-bg"></span><span class="swatch-name">背景</span><code data-token="bg"></code></div>
+                <div class="swatch-item"><span class="swatch swatch-surface"></span><span class="swatch-name">卡片</span><code data-token="surface"></code></div>
+                <div class="swatch-item"><span class="swatch swatch-ink"></span><span class="swatch-name">文字</span><code data-token="ink"></code></div>
+                <div class="swatch-item"><span class="swatch swatch-accent"></span><span class="swatch-name">强调</span><code data-token="accent"></code></div>
+                <div class="swatch-item"><span class="swatch swatch-line"></span><span class="swatch-name">分割线</span><code data-token="line"></code></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section run-section" id="run" aria-labelledby="run-heading">
+        <div class="wrap">
+          <div class="section-heading reveal">
+            <h2 id="run-heading">本地运行</h2>
+            <p>演示工程默认全 Mock，不需要真实生成服务密钥。以下命令从项目根目录开始。</p>
+          </div>
+
+          <div class="commands">
+            <article class="command-card reveal">
+              <div class="command-head">
+                <h3>控制面</h3>
+                <span class="command-meta">Java 24 / :8080</span>
+              </div>
+              <pre><code id="cmd-control">cd control-plane
+mvn spring-boot:run</code></pre>
+              <button class="copy-btn" type="button" data-copy-target="cmd-control">复制</button>
+            </article>
+            <article class="command-card reveal">
+              <div class="command-head">
+                <h3>工作台</h3>
+                <span class="command-meta">React 19 / :5173</span>
+              </div>
+              <pre><code id="cmd-web">cd studio-web
+pnpm install
+pnpm dev</code></pre>
+              <button class="copy-btn" type="button" data-copy-target="cmd-web">复制</button>
+            </article>
+            <article class="command-card reveal">
+              <div class="command-head">
+                <h3>控制面测试</h3>
+                <span class="command-meta">Maven / 19 项</span>
+              </div>
+              <pre><code id="cmd-java-tests">cd control-plane
+mvn test</code></pre>
+              <button class="copy-btn" type="button" data-copy-target="cmd-java-tests">复制</button>
+            </article>
+            <article class="command-card reveal">
+              <div class="command-head">
+                <h3>运行时测试</h3>
+                <span class="command-meta">unittest / 23 项</span>
+              </div>
+              <pre><code id="cmd-python-tests">cd agent-runtime
+python -m unittest discover -s tests</code></pre>
+              <button class="copy-btn" type="button" data-copy-target="cmd-python-tests">复制</button>
+            </article>
+          </div>
+
+          <p class="run-note">截图来自本地运行；演示工程源码暂未公开。本页源码在 <a href="https://github.com/lzh050328/story-realm" target="_blank" rel="noopener noreferrer">GitHub</a> 上。</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-main">
+        <div class="footer-copy">
+          <a class="brand brand-footer" href="#top" aria-label="幕境 Story Realm，回到顶部">
+            <img class="brand-mark" src="assets/mark.png" width="32" height="32" alt="">
+            <span class="brand-copy">
+              <span class="brand-cn">幕境</span>
+              <span class="brand-en">Story Realm</span>
+            </span>
+          </a>
+          <p>AI 漫剧 Studio 的项目作品集。Demo 使用 Mock provider，不接真实外部模型。</p>
+        </div>
+        <nav class="footer-nav" aria-label="页脚导航">
+          <a href="#stage">工作台</a>
+          <a href="#progress">进度</a>
+          <a href="#architecture">架构</a>
+          <a href="#system">设计系统</a>
+          <a href="#run">本地运行</a>
+          <a href="https://github.com/lzh050328/story-realm" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </nav>
+      </div>
+      <div class="wrap footer-bottom">
+        <span>© 2026 lzh050328</span>
+        <a href="#top">回到顶部</a>
+      </div>
+    </footer>
+
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+      <div class="lightbox-surface">
+        <div class="lightbox-bar">
+          <span class="lightbox-counter" id="lightbox-counter"></span>
+          <button class="lightbox-close" type="button" id="lightbox-close">关闭</button>
+        </div>
+        <div class="lightbox-image-wrap">
+          <img id="lightbox-image" width="1440" height="900" alt="">
+        </div>
+        <div class="lightbox-caption">
+          <div>
+            <h3 id="lightbox-title"></h3>
+            <p id="lightbox-desc"></p>
+          </div>
+          <div class="lightbox-nav">
+            <button type="button" id="lightbox-prev">上一张</button>
+            <button type="button" id="lightbox-next">下一张</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
